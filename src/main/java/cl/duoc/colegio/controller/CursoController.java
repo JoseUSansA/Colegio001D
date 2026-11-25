@@ -1,9 +1,9 @@
-package cl.duoc.colegio;
+package cl.duoc.colegio.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class CursoController {
     @FXML
     private Label welcomeText;
 
