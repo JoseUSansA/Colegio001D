@@ -9,8 +9,8 @@ public class Humanista extends Curso implements Planificable{
     public Humanista() {
     }
 
-    public Humanista(String codigo, String nombre, String estado, LocalDate fechaInicio, LocalDate fechaTermino, int cantidadAlumnos, int ensayosPaes, boolean esDiurno) {
-        super(codigo, nombre, estado, fechaInicio, fechaTermino, cantidadAlumnos);
+    public Humanista(String codigo, String nombre, String estado, LocalDate fechaInicio, LocalDate fechaTermino, int cantidadAlumnos, Profesor profesorJefe, int ensayosPaes, boolean esDiurno) {
+        super(codigo, nombre, estado, fechaInicio, fechaTermino, cantidadAlumnos, profesorJefe);
         setEnsayosPaes(ensayosPaes);
         this.esDiurno = esDiurno;
     }
@@ -33,6 +33,10 @@ public class Humanista extends Curso implements Planificable{
 
     public void setEsDiurno(boolean esDiurno) {
         this.esDiurno = esDiurno;
+    }
+
+    public String getTipo(){
+        return "Humanista";
     }
 
     @Override

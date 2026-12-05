@@ -9,10 +9,10 @@ public class Especialidad extends Curso implements Planificable{
     public Especialidad() {
     }
 
-    public Especialidad(String codigo, String nombre, String estado, LocalDate fechaInicio, LocalDate fechaTermino, int cantidadAlumnos, String especialidad, int asignaturasPropias) {
-        super(codigo, nombre, estado, fechaInicio, fechaTermino, cantidadAlumnos);
-        this.especialidad = especialidad;
-        this.asignaturasPropias = asignaturasPropias;
+    public Especialidad(String codigo, String nombre, String estado, LocalDate fechaInicio, LocalDate fechaTermino, int cantidadAlumnos, Profesor profesorJefe, String especialidad, int asignaturasPropias) {
+        super(codigo, nombre, estado, fechaInicio, fechaTermino, cantidadAlumnos, profesorJefe);
+        setEspecialidad(especialidad);
+        setAsignaturasPropias(asignaturasPropias);
     }
 
     public String getEspecialidad() {
@@ -20,7 +20,11 @@ public class Especialidad extends Curso implements Planificable{
     }
 
     public void setEspecialidad(String especialidad) {
-        this.especialidad = especialidad;
+        if(especialidad.isBlank()){
+            throw new IllegalArgumentException("La especialidad no puede estar vacía.");
+        }else{
+            this.especialidad = especialidad;
+        }
     }
 
     public int getAsignaturasPropias() {
@@ -28,7 +32,15 @@ public class Especialidad extends Curso implements Planificable{
     }
 
     public void setAsignaturasPropias(int asignaturasPropias) {
-        this.asignaturasPropias = asignaturasPropias;
+        if(asignaturasPropias>=1 && asignaturasPropias<=7){
+            this.asignaturasPropias = asignaturasPropias;
+        }else{
+            throw new IllegalArgumentException("Las asignaturas propias por especialidad son entre 1 y 7.");
+        }
+    }
+
+    public String getTipo(){
+        return "Especialidad";
     }
 
     @Override

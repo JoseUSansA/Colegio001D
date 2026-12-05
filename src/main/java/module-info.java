@@ -9,4 +9,7 @@ module cl.duoc.colegio {
     exports cl.duoc.colegio;
     exports cl.duoc.colegio.controller;
     opens cl.duoc.colegio.controller to javafx.fxml;
+
+    opens cl.duoc.colegio.model to javafx.fxml;
+    exports cl.duoc.colegio.model;
 }

@@ -6,17 +6,27 @@ public abstract class Curso {
     private String codigo, nombre, estado;
     private LocalDate fechaInicio, fechaTermino;
     private int cantidadAlumnos;
+    private Profesor profesorJefe;
 
     public Curso() {
     }
 
-    public Curso(String codigo, String nombre, String estado, LocalDate fechaInicio, LocalDate fechaTermino, int cantidadAlumnos) {
+    public Curso(String codigo, String nombre, String estado, LocalDate fechaInicio, LocalDate fechaTermino, int cantidadAlumnos, Profesor profesorJefe) {
         setCodigo(codigo);
         setNombre(nombre);
         setEstado(estado);
         setFechaInicio(fechaInicio);
         setFechaTermino(fechaTermino);
         setCantidadAlumnos(cantidadAlumnos);
+        this.profesorJefe = profesorJefe;
+    }
+
+    public Profesor getProfesorJefe() {
+        return profesorJefe;
+    }
+
+    public void setProfesorJefe(Profesor profesorJefe) {
+        this.profesorJefe = profesorJefe;
     }
 
     public String getCodigo() {
@@ -24,7 +34,7 @@ public abstract class Curso {
     }
 
     public void setCodigo(String codigo) {
-        if(codigo.trim().isBlank()){
+        if(codigo.isBlank()){
             throw new IllegalArgumentException("El código no puede estar vacío.");
         }else{
             this.codigo = codigo;
