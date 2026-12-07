@@ -4,6 +4,7 @@ module cl.duoc.colegio {
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
+    requires java.sql;
 
     opens cl.duoc.colegio to javafx.fxml;
     exports cl.duoc.colegio;
