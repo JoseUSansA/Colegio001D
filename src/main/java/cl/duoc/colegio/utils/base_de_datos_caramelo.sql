@@ -31,3 +31,7 @@ CREATE TABLE colegio_caramelo.curso (
     CONSTRAINT chk_asignaturas CHECK(asignaturas_propias BETWEEN 1 AND 7),
     CONSTRAINT chk_ensayos CHECK(ensayos_paes BETWEEN 1 AND 10)
 );
+
+INSERT INTO colegio_caramelo.profesor VALUES('12345678-9', 'Paola Acevedo', '923454635', 'Matemáticas');
+INSERT INTO colegio_caramelo.profesor VALUES('22345345-1', 'Marcelo Herrera', '919872836', 'Diseño gráfico');
+INSERT INTO colegio_caramelo.profesor VALUES('16235097-0', 'Guillermo Altazar', '916452380', 'Lengua');
