@@ -1,16 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.colegio.controller.CursoController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
-
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.colegio.controller.CursoController">
+   <center>
+      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="labelTipo" layoutX="15.0" layoutY="14.0" text="Tipo" />
+            <Label fx:id="labelCodigo" layoutX="15.0" layoutY="44.0" text="Código" />
+            <Label fx:id="labelNombre" layoutX="15.0" layoutY="74.0" text="Nombre" />
+            <Label fx:id="labelEstado" layoutX="15.0" layoutY="104.0" text="Estado" />
+            <Label fx:id="labelCantidadAlumnos" layoutX="15.0" layoutY="134.0" text="Alumnos" />
+            <Label fx:id="labelProfesor" layoutX="15.0" layoutY="164.0" text="Profesor jefe" />
+            <ComboBox fx:id="comboBoxTipo" layoutX="105.0" layoutY="10.0" prefWidth="150.0" promptText="seleccione tipo" />
+            <TextField fx:id="textFieldCodigo" layoutX="105.0" layoutY="40.0" prefHeight="25.0" prefWidth="150.0" promptText="ingrese codigo" />
+            <TextField fx:id="textFieldNombre" layoutX="105.0" layoutY="70.0" prefHeight="25.0" prefWidth="150.0" promptText="ingrese nombre" />
+            <ComboBox fx:id="comboBoxEstado" layoutX="105.0" layoutY="100.0" prefWidth="150.0" promptText="seleccione estado" />
+            <TextField fx:id="textFieldCantidadAlumnos" layoutX="105.0" layoutY="130.0" prefHeight="25.0" prefWidth="150.0" promptText="ingrese alumnos" />
+            <ComboBox fx:id="comboBoxProfesor" layoutX="105.0" layoutY="160.0" prefWidth="150.0" promptText="seleccione profesor" />
+            <Label fx:id="labelFechaInicio" layoutX="270.0" layoutY="14.0" text="Fecha inicio" />
+            <Label fx:id="labelFechaTermino" layoutX="270.0" layoutY="44.0" text="Fecha término" />
+            <Label fx:id="labelEnsayosPaes" layoutX="270.0" layoutY="74.0" text="Ensayos PAES" />
+            <Label fx:id="labelEsDiurno" layoutX="270.0" layoutY="104.0" text="Es diurno?" />
+            <Label fx:id="labelEspecialidad" layoutX="270.0" layoutY="134.0" text="Especialidad" />
+            <Label fx:id="labelAsignaturasPropias" layoutX="270.0" layoutY="164.0" text="Asignaturas" />
+            <DatePicker fx:id="datePickerFechaInicio" layoutX="365.0" layoutY="10.0" prefWidth="125.0" promptText="ingrese fecha" />
+            <DatePicker fx:id="datePickerFechaTermino" layoutX="365.0" layoutY="40.0" prefWidth="125.0" promptText="ingrese fecha" />
+            <TextField fx:id="textFieldEnsayosPaes" disable="true" layoutX="365.0" layoutY="70.0" prefHeight="25.0" prefWidth="125.0" promptText="ingrese ensayos" />
+            <CheckBox fx:id="checkBoxEsDiurno" disable="true" layoutX="365.0" layoutY="104.0" mnemonicParsing="false" />
+            <TextField fx:id="textFieldEspecialidad" disable="true" layoutX="365.0" layoutY="130.0" prefHeight="25.0" prefWidth="125.0" promptText="ingrese especialidad" />
+            <TextField fx:id="textFieldAsignaturasPropias" disable="true" layoutX="365.0" layoutY="160.0" prefHeight="25.0" prefWidth="125.0" promptText="ingrese asignaturas" />
+            <Button fx:id="buttonAgregar" layoutX="505.0" layoutY="10.0" mnemonicParsing="false" onAction="#agregarCurso" prefHeight="25.0" prefWidth="77.0" text="Agregar" />
+            <Button fx:id="buttonModificar" layoutX="505.0" layoutY="40.0" mnemonicParsing="false" onAction="#modificarCurso" prefHeight="25.0" prefWidth="77.0" text="Modificar" />
+            <Button fx:id="buttonEliminar" layoutX="505.0" layoutY="70.0" mnemonicParsing="false" onAction="#eliminarCurso" prefHeight="25.0" prefWidth="77.0" text="Eliminar" />
+            <Button fx:id="buttonBuscar" layoutX="505.0" layoutY="100.0" mnemonicParsing="false" onAction="#buscarCurso" prefHeight="25.0" prefWidth="77.0" text="Buscar" />
+            <TableView fx:id="tableViewCursos" layoutX="15.0" layoutY="198.0" prefHeight="125.0" prefWidth="570.0">
+              <columns>
+                <TableColumn fx:id="tableColumnCodigo" prefWidth="90.0" text="Código" />
+                <TableColumn fx:id="tableColumnNombre" prefWidth="95.0" text="Nombre" />
+                <TableColumn fx:id="tableColumnTipo" prefWidth="85.0" text="Tipo" />
+                <TableColumn fx:id="tableColumnEstado" prefWidth="85.0" text="Estado" />
+                <TableColumn fx:id="tableColumnProfesor" prefWidth="115.0" text="Profesor jefe" />
+                <TableColumn fx:id="tableColumnPresupuesto" prefWidth="98.0" text="Presupuesto" />
+              </columns>
+            </TableView>
+            <Label fx:id="labelCantidadCursos" layoutX="15.0" layoutY="332.0" text="Cursos registrados: 0" />
+            <Label fx:id="labelPresupuestoTotal" layoutX="470.0" layoutY="369.0" text="Presupuesto total: $0" />
+            <Label fx:id="labelMensaje" layoutX="15.0" layoutY="360.0" prefHeight="17.0" prefWidth="570.0" text="-" textFill="#ff0022" />
+         </children>
+      </Pane>
+   </center>
+</BorderPane>
